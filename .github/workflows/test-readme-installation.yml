@@ -3,6 +3,11 @@ run-name: Test README installation
 
 on:
   workflow_dispatch:
+    inputs:
+      test_live_api:
+        description: Run the live OpenAI API check (uses API credits)
+        type: boolean
+        default: false
 
 permissions: {}
 
@@ -35,6 +40,7 @@ jobs:
           curl -LsSf https://astral.sh/uv/install.sh | sh
           export PATH="$HOME/.local/bin:$PATH"
           uv --version
+          printf '%s\n' "$HOME/.local/bin" >> "$GITHUB_PATH"
 
       - name: Install the K-Dense SymPy skill
         run: |
@@ -65,3 +71,15 @@ jobs:
 
       - name: Accept exclusions for two denominators
         run: python3 -m src.check_exclusions examples/two-denominators --verify
+
+      - name: Run the live OpenAI API and Lean check
+        if: ${{ inputs.test_live_api }}
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          if [ -z "$OPENAI_API_KEY" ]; then
+            echo 'Add the OPENAI_API_KEY repository secret to run the live check.' >&2
+            exit 1
+          fi
+
+          uv run main.py 'Solve (x^2 - 1)/(x - 1) = 2 for x over the real numbers.'
