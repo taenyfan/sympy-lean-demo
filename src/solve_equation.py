@@ -11,7 +11,11 @@ from pathlib import Path
 from openai import OpenAI
 from openai.types.responses import Response
 
-from sympy_skill import sympy_shell_tool
+# Support both importing this module and running it as a standalone script.
+if __package__:
+    from .sympy_skill import sympy_shell_tool
+else:
+    from sympy_skill import sympy_shell_tool
 
 
 MODEL = "gpt-6-luna"

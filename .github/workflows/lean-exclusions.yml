@@ -28,14 +28,14 @@ jobs:
           use-mathlib-cache: true
 
       - name: Accept the correct exclusion
-        run: python3 check_exclusions.py examples/correct-exclusion --verify
+        run: python3 -m src.check_exclusions examples/correct-exclusion --verify
 
       - name: Accept exclusions for two denominators
-        run: python3 check_exclusions.py examples/two-denominators --verify
+        run: python3 -m src.check_exclusions examples/two-denominators --verify
 
       - name: Reject the missing exclusion
         run: |
-          if output=$(python3 check_exclusions.py examples/missing-exclusion --verify 2>&1); then
+          if output=$(python3 -m src.check_exclusions examples/missing-exclusion --verify 2>&1); then
             printf '%s\n' "$output"
             echo 'Expected Lean to reject the missing exclusion.' >&2
             exit 1

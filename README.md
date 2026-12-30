@@ -22,7 +22,7 @@ The first example comes from a solver run. The other two examples are constructe
 To regenerate a Lean file from its saved JSON pair, run this from the repository root with Python 3.10 or later.
 
 ```sh
-python3 check_exclusions.py examples/correct-exclusion
+python3 -m src.check_exclusions examples/correct-exclusion
 ```
 
 ## How the workflow works
@@ -30,7 +30,7 @@ python3 check_exclusions.py examples/correct-exclusion
 1. The user enters the original question in natural language.
 2. OpenAI Structured Outputs extracts both sides of the original equation and lists the denominators from both sides before simplification. It saves the result as **JSON A** (`equation.json`).
 3. The agent receives the original question and uses the K-Dense SymPy skill to solve it. Structured Outputs saves the explanation and the reported exclusions as **JSON B** (`sympy_answer.json`). The terminal displays the explanation.
-4. `check_exclusions.py` generates a Lean theorem using only JSON A and JSON B. `run_question.py` runs Lean locally to check the proof.
+4. `src/check_exclusions.py` generates a Lean theorem using only JSON A and JSON B. `main.py` runs Lean locally to check the proof.
 
 If the exclusion list is **empty**, the theorem says every original denominator is nonzero for every real `x`. When JSON A has no denominators either, this condition is automatically true.
 
@@ -56,15 +56,15 @@ lake exe cache get
 Try the local checker with a saved example before using the API.
 
 ```sh
-python3 check_exclusions.py examples/correct-exclusion --verify
+python3 -m src.check_exclusions examples/correct-exclusion --verify
 ```
 
 ## Run the agent live
 
-You’ll need [`uv`](https://docs.astral.sh/uv/), `OPENAI_API_KEY` set in your terminal, API access to the model named in `solve_equation.py`, and the [K-Dense SymPy skill](https://github.com/K-Dense-AI/scientific-agent-skills/tree/main/skills/sympy) installed at `~/.agents/skills/sympy/`.
+You’ll need [`uv`](https://docs.astral.sh/uv/), `OPENAI_API_KEY` set in your terminal, API access to the model named in `src/solve_equation.py`, and the [K-Dense SymPy skill](https://github.com/K-Dense-AI/scientific-agent-skills/tree/main/skills/sympy) installed at `~/.agents/skills/sympy/`.
 
 ```sh
-uv run run_question.py 'Solve (x^2 - 1)/(x - 1) = 2 for x over the real numbers.'
+uv run main.py 'Solve (x^2 - 1)/(x - 1) = 2 for x over the real numbers.'
 ```
 
 The command prints the agent’s answer, saves both JSON files and `CheckExclusions.lean`, and runs Lean automatically. It reports success only when Lean accepts the proof. If Lean reports an error, the command exits with an error and keeps the saved files.

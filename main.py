@@ -12,9 +12,9 @@ from tempfile import mkdtemp
 
 from openai import OpenAI
 
-from check_exclusions import verify_lean_check, write_lean_check
-from extract_equation import extract_equation
-from solve_equation import MODEL, solve_equation
+from src.check_exclusions import verify_lean_check, write_lean_check
+from src.extract_equation import extract_equation
+from src.solve_equation import MODEL, solve_equation
 
 
 def run_question(client: OpenAI, question: str, run_folder: Path) -> str:
