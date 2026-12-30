@@ -1,0 +1,49 @@
+name: Lean exclusion checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check-exclusions:
+    name: Verify saved exclusion examples
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Set up Lean and Mathlib
+        uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          use-mathlib-cache: true
+
+      - name: Accept the correct exclusion
+        run: python3 check_exclusions.py examples/correct-exclusion --verify
+
+      - name: Accept exclusions for two denominators
+        run: python3 check_exclusions.py examples/two-denominators --verify
+
+      - name: Reject the missing exclusion
+        run: |
+          if output=$(python3 check_exclusions.py examples/missing-exclusion --verify 2>&1); then
+            printf '%s\n' "$output"
+            echo 'Expected Lean to reject the missing exclusion.' >&2
+            exit 1
+          fi
+
+          printf '%s\n' "$output"
+          # A failed setup or missing file must still fail the workflow.
+          if ! grep -Eq 'CheckExclusions\.lean:[0-9]+:[0-9]+: error: unsolved goals' <<< "$output"; then
+            echo 'Expected an unsolved goal in the generated Lean proof.' >&2
+            exit 1
+          fi

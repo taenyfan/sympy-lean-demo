@@ -1,0 +1,6 @@
+{
+  "answer": "For x \u2260 1, the fraction simplifies to x + 1, so the equation gives x + 1 = 2 and hence x = 1. But x = 1 makes the original denominator zero, so it is not allowed. Therefore, there are no real solutions.",
+  "excluded_values": [
+    "1"
+  ]
+}

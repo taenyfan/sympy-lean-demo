@@ -1,0 +1,18 @@
+{
+  "type": "object",
+  "properties": {
+    "answer": {
+      "type": "string",
+      "description": "The final answer to the user's question."
+    },
+    "excluded_values": {
+      "type": ["array", "null"],
+      "items": {
+        "type": "string"
+      },
+      "description": "The exact excluded values established in the solution. Use null if the solution did not establish exclusions. Use an empty array only if the solution established that there are no exclusions."
+    }
+  },
+  "required": ["answer", "excluded_values"],
+  "additionalProperties": false
+}

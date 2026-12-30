@@ -1,0 +1,7 @@
+{
+  "answer": "Test claim: the excluded values are 1 and 2.",
+  "excluded_values": [
+    "1",
+    "2"
+  ]
+}
