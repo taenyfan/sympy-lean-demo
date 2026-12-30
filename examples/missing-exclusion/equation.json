@@ -1,7 +1,9 @@
 {
   "variable": "x",
   "domain": "real numbers",
-  "numerator": "x^2 - 1",
-  "denominator": "x - 1",
-  "right_hand_side": "2"
+  "left_hand_side": "(x^2 - 1)/(x - 1)",
+  "right_hand_side": "2",
+  "denominators": [
+    "x - 1"
+  ]
 }

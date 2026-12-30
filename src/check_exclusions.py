@@ -23,16 +23,9 @@ def original_denominators(original: dict) -> list[str]:
     if not isinstance(variable, str) or not variable:
         raise SystemExit("JSON A must contain the original variable.")
 
-    if "denominators" in original:
-        if original.get("denominator") is not None:
-            raise SystemExit("Use either denominator or denominators in JSON A.")
-        denominators = original["denominators"]
-    else:
-        # Older records stored a single denominator as text.
-        denominator = original.get("denominator")
-        denominators = [denominator] if denominator is not None else None
+    denominators = original.get("denominators")
     if not isinstance(denominators, list):
-        raise SystemExit("JSON A must report a denominator list or a single denominator.")
+        raise SystemExit("JSON A must report a denominators list.")
 
     return [to_lean_denominator(value, variable) for value in denominators]
 
