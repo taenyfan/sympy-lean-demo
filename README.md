@@ -10,7 +10,7 @@ In the [K-Dense SymPy skill](https://github.com/K-Dense-AI/scientific-agent-skil
 
 > Keep excluded denominator zeros when cancelling factors. 
 
-We show how a Lean verification step can ensure that this rule is always followed by the AI agent when using the K-Dense SymPy skill.
+I show how adding a Lean verification step can check whether the AI agent follows this rule when using the K-Dense SymPy skill.
 
 The  demo accepts a question such as:
 
