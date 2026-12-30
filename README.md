@@ -228,7 +228,3 @@ The `examples/` folder contains three examples covering the following cases:
 ## Future Work
 
 The long-term goal of this project is to translate all the relevant rules in the K-Dense SymPy skill into Lean checks. This demo starts with preserving denominator exclusions when cancelling factors. Extending the approach to the rest of the skill is future work. We could also explore which rules in other scientific agent skills can be expressed as mathematical claims that Lean can check.
-
-## Acknowledgments
-
-The solver uses the K-Dense SymPy skill. Timothy Kassis, Vinayak Agarwal, Yuhuan He, Darshil Patel, and Aubrey M. Brueckner (2026). [Scientific Agent Skills: A Library of Procedural Knowledge for Research Agents](https://arxiv.org/abs/2609.00065).
